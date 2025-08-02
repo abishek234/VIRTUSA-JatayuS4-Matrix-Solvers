@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Load Testing System - AI Powered</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-cyan: #00ffff;
+            --neon-purple: #8b5cf6;
+            --neon-pink: #f472b6;
+            --neon-green: #10b981;
+            --neon-orange: #f59e0b;
+            --dark-bg: #0a0a0f;
+            --dark-card: #111218;
+            --dark-lighter: #1a1b26;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Animated Gradient Background */
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 80%, var(--neon-purple) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, var(--neon-cyan) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, var(--neon-pink) 0%, transparent 50%);
+            animation: gradientShift 8s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 0.3; filter: blur(60px); }
+            50% { opacity: 0.6; filter: blur(80px); }
+        }
+
+        /* Floating Orbs */
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+            animation: float 6s ease-in-out infinite;
+            filter: blur(1px);
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Container */
+        .container-custom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 0;
+        }
+
+        /* Alert Boxes */
+        .escalation-fixed {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(76, 175, 80, 0.2));
+            border: 2px solid #4CAF50;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(76, 175, 80, 0.1);
+        }
+
+        .escalation-fixed h3 {
+            color: #4CAF50;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .escalation-fixed p {
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .smart-escalation-demo {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.2));
+            border: 2px solid #FFD700;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(255, 215, 0, 0.1);
+        }
+
+        .smart-escalation-demo h3 {
+            color: #FFD700;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .escalation-example {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .escalation-example .label {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .escalation-example .steps {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--neon-cyan);
+        }
+
+        /* Main Panel */
+        .main-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+        }
+
+        .main-panel h2 {
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--neon-cyan);
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        /* Input Sections */
+        .input-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        .input-group input {
+            padding: 1rem;
+            border: 2px solid var(--glass-border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .input-group input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        /* Escalation Preview */
+        .escalation-preview {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 4px solid var(--neon-green);
+            backdrop-filter: blur(10px);
+        }
+
+        .escalation-preview h3 {
+            color: var(--neon-green);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .preview-display {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .preview-display h4 {
+            color: #FFD93D;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .escalation-steps {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--neon-cyan);
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        .preview-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .preview-metric {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .preview-metric-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .preview-metric-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Button */
+        .btn-load-test {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            border: none;
+            color: var(--dark-bg);
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-load-test:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 255, 255, 0.4);
+        }
+
+        .btn-load-test:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-preview {
+            background: linear-gradient(135deg, var(--neon-orange), var(--neon-pink));
+            border: none;
+            color: var(--dark-bg);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 1rem;
+        }
+
+        .btn-preview:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Info Grid */
+        .info-grid {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .info-grid h3 {
+            margin-bottom: 1.5rem;
+            color: #ffd93d;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-card-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card-main {
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+            font-weight: 600;
+        }
+
+        .info-card-desc {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: var(--text-secondary);
+        }
+
+        /* Results Panel */
+        .results-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .results-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            font-size: 1.3rem;
+        }
+
+        .spinner {
+            border: 4px solid rgba(0, 255, 255, 0.3);
+            border-top: 4px solid var(--neon-cyan);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Capacity Results */
+        .capacity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .capacity-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .capacity-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-cyan);
+        }
+
+        .capacity-card h3 {
+            margin-bottom: 1.5rem;
+            color: #ffd93d;
+            font-size: 1.3rem;
+            border-bottom: 2px solid rgba(255, 217, 61, 0.3);
+            padding-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .metric-label {
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .metric-value {
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .status-excellent {
+            color: #4CAF50;
+            background: rgba(76, 175, 80, 0.2);
+        }
+
+        .status-good {
+            color: #8BC34A;
+            background: rgba(139, 195, 74, 0.2);
+        }
+
+        .status-fair {
+            color: #FF9800;
+            background: rgba(255, 152, 0, 0.2);
+        }
+
+        .status-poor {
+            color: #F44336;
+            background: rgba(244, 67, 54, 0.2);
+        }
+
+        /* Phase Timeline */
+        .phase-timeline {
+            margin: 2rem 0;
+        }
+
+        .phase-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--neon-green);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .phase-item:hover {
+            transform: translateX(5px);
+        }
+
+        .phase-broken {
+            border-left-color: #F44336;
+            background: rgba(244, 67, 54, 0.1);
+        }
+
+        /* Recommendations */
+        .recommendations-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 4px solid var(--neon-purple);
+            backdrop-filter: blur(10px);
+        }
+
+        .recommendations-section h3 {
+            color: var(--neon-purple);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .recommendation-item {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .input-section {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .capacity-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .floating-orb {
+                display: none;
+            }
+
+            .main-panel {
+                padding: 2rem;
+            }
+
+            .escalation-example {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+
+            .btn-preview {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+
+            .preview-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="gradient-bg"></div>
+    
+    <!-- Floating Orbs -->
+    <div class="floating-orb" style="width: 80px; height: 80px; top: 10%; left: 5%; animation-delay: 0s;"></div>
+    <div class="floating-orb" style="width: 60px; height: 60px; top: 20%; right: 10%; animation-delay: 2s;"></div>
+    <div class="floating-orb" style="width: 100px; height: 100px; bottom: 30%; left: 10%; animation-delay: 4s;"></div>
+    <div class="floating-orb" style="width: 40px; height: 40px; bottom: 10%; right: 20%; animation-delay: 1s;"></div>
+
+    <div class="container-custom">
+        <div class="header">
+            <h1><i class="bi bi-speedometer2 me-3"></i>Load Testing System</h1>
+            <p>Smart Escalation Algorithm - Respects User Limits & Finds Breaking Points</p>
+        </div>
+
+ 
+        
+        <div class="main-panel">
+            <h2><i class="bi bi-target me-2"></i>System Capacity Discovery</h2>
+            
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="targetUrl"><i class="bi bi-globe me-2"></i>Target Website URL:</label>
+                    <input type="url" id="targetUrl" placeholder="https://example.com" value="https://httpbin.org/delay/1">
+                </div>
+                
+                <div class="input-group">
+                    <label for="maxUsers"><i class="bi bi-people me-2"></i>Maximum Test Users (Your Limit):</label>
+                    <input type="number" id="maxUsers" value="1000" min="100" max="50000">
+                </div>
+            </div>
+            
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="baselineUsers"><i class="bi bi-play-circle me-2"></i>Baseline Users (Starting Point):</label>
+                    <input type="number" id="baselineUsers" value="5" min="5" max="500">
+                </div>
+                
+                <div class="input-group">
+                    <label for="phaseDuration"><i class="bi bi-clock me-2"></i>Phase Duration (seconds):</label>
+                    <input type="number" id="phaseDuration" value="120" min="60" max="600">
+                </div>
+            </div>
+
+            <!-- Escalation Preview -->
+            <div class="escalation-preview">
+                <h3><i class="bi bi-eye me-2"></i>Smart Escalation Preview</h3>
+                <div class="preview-display">
+                    <h4><i class="bi bi-graph-up me-2"></i>Escalation Plan:</h4>
+                    <div id="escalationSteps" class="escalation-steps">
+                        Click "Preview Escalation" to see the smart progression
+                    </div>
+                    <div class="preview-info">
+                        <div class="preview-metric">
+                            <div class="preview-metric-label">Total Phases</div>
+                            <div id="totalPhases" class="preview-metric-value">-</div>
+                        </div>
+                        <div class="preview-metric">
+                            <div class="preview-metric-label">Respects Limit</div>
+                            <div id="respectsLimit" class="preview-metric-value">-</div>
+                        </div>
+                        <div class="preview-metric">
+                            <div class="preview-metric-label">Est. Duration</div>
+                            <div id="estimatedDuration" class="preview-metric-value">-</div>
+                        </div>
+                        <div class="preview-metric">
+                            <div class="preview-metric-label">Max Will Test</div>
+                            <div id="maxWillTest" class="preview-metric-value">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <!-- <button class="btn-preview" onclick="previewEscalation()">
+                    <i class="bi bi-eye me-2"></i>Preview Escalation
+                </button> -->
+                <button class="btn-load-test" onclick="startTrueLoadTest()">
+                    <i class="bi bi-rocket-takeoff me-2"></i>Find System Breaking Point
+                </button>
+            </div>
+            
+            <div class="info-grid">
+                <h3><i class="bi bi-bullseye me-2"></i>What This Load Test Will Find</h3>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="info-card-title" style="color: #4CAF50;"><i class="bi bi-bar-chart me-2"></i>Maximum Stable Users</div>
+                        <div class="info-card-main">Peak Capacity</div>
+                        <div class="info-card-desc">Highest user count with good performance</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-title" style="color: #FF9800;"><i class="bi bi-exclamation-triangle me-2"></i>Breaking Point</div>
+                        <div class="info-card-main">System Failure</div>
+                        <div class="info-card-desc">Exact user count where system breaks</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-title" style="color: #2196F3;"><i class="bi bi-building me-2"></i>Production Limit</div>
+                        <div class="info-card-main">Safe Capacity</div>
+                        <div class="info-card-desc">Recommended production user limit</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-title" style="color: #fffb00;"><i class="bi bi-tools me-2"></i>Scaling Needs</div>
+                        <div class="info-card-main">Infrastructure</div>
+                        <div class="info-card-desc">What needs to be scaled</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="results" class="results-panel">
+            <!-- Results will be populated here -->
+        </div>
+    </div>
+    
+    <script>
+        async function previewEscalation() {
+            const baseline = parseInt(document.getElementById('baselineUsers').value) || 5;
+            const maxUsers = parseInt(document.getElementById('maxUsers').value) || 1000;
+            const phaseDuration = parseInt(document.getElementById('phaseDuration').value) || 120;
+            
+            if (baseline >= maxUsers) {
+                alert(`Baseline users (${baseline}) must be less than maximum users (${maxUsers})`);
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/escalation-preview', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        baseline_users: baseline,
+                        max_users: maxUsers
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.error) {
+                    throw new Error(result.error);
+                }
+                
+                // Update the preview display
+                document.getElementById('escalationSteps').textContent = result.escalation_display;
+                document.getElementById('totalPhases').textContent = result.total_phases;
+                document.getElementById('respectsLimit').textContent = result.respects_user_limit ? '✅ YES' : '❌ NO';
+                document.getElementById('estimatedDuration').textContent = `${Math.ceil(result.total_phases * phaseDuration / 60)} min`;
+                document.getElementById('maxWillTest').textContent = `${Math.max(...result.escalation_steps)} users`;
+                
+                // Color coding based on respect for limits
+                const respectsElement = document.getElementById('respectsLimit');
+                respectsElement.style.color = result.respects_user_limit ? '#4CAF50' : '#F44336';
+                respectsElement.style.background = result.respects_user_limit ? 'rgba(76, 175, 80, 0.2)' : 'rgba(244, 67, 54, 0.2)';
+                
+            } catch (error) {
+                alert(`Preview failed: ${error.message}`);
+            }
+        }
+        
+        async function startTrueLoadTest() {
+            const targetUrl = document.getElementById('targetUrl').value;
+            const maxUsers = parseInt(document.getElementById('maxUsers').value);
+            const baselineUsers = parseInt(document.getElementById('baselineUsers').value);
+            const phaseDuration = parseInt(document.getElementById('phaseDuration').value);
+
+            if (!targetUrl) {
+                alert('Please enter a target URL');
+                return;
+            }
+            
+            if (!targetUrl.startsWith('http://') && !targetUrl.startsWith('https://')) {
+                alert('Please enter a valid URL starting with http:// or https://');
+                return;
+            }
+            
+            if (maxUsers < 100) {
+                alert('Maximum users should be at least 100 for meaningful load testing');
+                return;
+            }
+            
+            if (baselineUsers >= maxUsers) {
+                alert(`Baseline users (${baselineUsers}) must be less than maximum users (${maxUsers})`);
+                return;
+            }
+            
+            showLoadingScreen('Load Testing in Progress', targetUrl, maxUsers, baselineUsers);
+            
+            try {
+                const response = await fetch('/api/capacity-test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        target_url: targetUrl, 
+                        max_users: maxUsers,
+                        baseline_users: baselineUsers,
+                        phase_duration: phaseDuration
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.error) {
+                    throw new Error(result.error);
+                }
+                
+                displayCapacityResults(result);
+                
+            } catch (error) {
+                showError('TRUE Load Test Failed', error.message);
+            }
+        }
+        
+        function showLoadingScreen(title, targetUrl, maxUsers, baselineUsers) {
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('results').innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <h3><i class="bi bi-cpu me-2"></i>${title}</h3>
+                    <p><i class="bi bi-bullseye me-2"></i>Target: ${targetUrl}</p>
+                    <p><i class="bi bi-graph-up me-2"></i>Smart Escalation: ${baselineUsers} → ... → ${maxUsers} users</p>
+                    <p><i class="bi bi-search me-2"></i>Finding system breaking point with intelligent progression...</p>
+                    <p><i class="bi bi-clock me-2"></i>Duration depends on when system breaks (could be 5-30+ minutes)</p>
+                    <p style="margin-top: 15px; opacity: 0.8;"><i class="bi bi-robot me-2"></i>Creating AI load agents and testing capacity limits...</p>
+                </div>
+            `;
+        }
+        
+        function displayCapacityResults(result) {
+            const maxStable = result.max_stable_users;
+            const breakingPoint = result.breaking_point;
+            const productionLimit = result.production_recommendation;
+            
+            function getCapacityClass(users) {
+                if (users >= 5000) return 'status-excellent';
+                if (users >= 1000) return 'status-good';
+                if (users >= 500) return 'status-fair';
+                return 'status-poor';
+            }
+            
+            // Check if escalation was respected
+            const escalationRespected = result.escalation_logic && result.escalation_logic.includes('FIXED');
+            
+            document.getElementById('results').innerHTML = `
+                <h2 style="text-align: center; margin-bottom: 20px; font-size: 2.2em; color: var(--neon-cyan);">
+                    <i class="bi bi-rocket-takeoff me-3"></i>System Capacity Analysis Results
+                </h2>
+                <p style="text-align: center; margin-bottom: 25px; font-size: 1.3em; color: var(--text-secondary);">
+                    <i class="bi bi-check-circle me-2"></i>Load Testing Complete - System Limits Discovered
+                </p>
+                
+                
+                <div class="capacity-grid">
+                    <div class="capacity-card">
+                        <h3><i class="bi bi-bar-chart me-2"></i>System Capacity Summary</h3>
+                        <div class="metric">
+                            <span class="metric-label"><i class="bi bi-people me-2"></i>Maximum Stable Users:</span>
+                            <span class="metric-value ${getCapacityClass(maxStable)}">${maxStable}</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label"><i class="bi bi-exclamation-triangle me-2"></i>System Breaking Point:</span>
+                            <span class="metric-value ${breakingPoint > 0 ? 'status-poor' : 'status-excellent'}">${breakingPoint > 0 ? `💥 ${breakingPoint}` : '🎯 Not Reached'}</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label"><i class="bi bi-building me-2"></i>Production Recommendation:</span>
+                            <span class="metric-value status-good">${productionLimit}</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label"><i class="bi bi-star me-2"></i>Capacity Rating:</span>
+                            <span class="metric-value ${getCapacityClass(maxStable)}">${result.capacity_analysis.capacity_rating}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="capacity-card">
+                        <h3><i class="bi bi-bullseye me-2"></i>Load Handling Analysis</h3>
+                        <div class="metric">
+                            <span class="metric-label">Can Handle 100+ Users:</span>
+                            <span class="metric-value ${result.capacity_analysis.can_handle_100_users ? 'status-excellent' : 'status-poor'}">${result.capacity_analysis.can_handle_100_users ? '✅ YES' : '❌ NO'}</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Can Handle 500+ Users:</span>
+                            <span class="metric-value ${result.capacity_analysis.can_handle_500_users ? 'status-excellent' : 'status-poor'}">${result.capacity_analysis.can_handle_500_users ? '✅ YES' : '❌ NO'}</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Can Handle 1000+ Users:</span>
+                            <span class="metric-value ${result.capacity_analysis.can_handle_1000_users ? 'status-excellent' : 'status-poor'}">${result.capacity_analysis.can_handle_1000_users ? '✅ YES' : '❌ NO'}</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Production Readiness:</span>
+                            <span class="metric-value ${result.capacity_analysis.production_readiness.includes('Ready') ? 'status-excellent' : 'status-poor'}">${result.capacity_analysis.production_readiness}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="capacity-card" style="margin: 20px 0;">
+                    <div class="phase-timeline">
+                        ${result.load_test_phases.map(phase => `
+                            <div class="phase-item ${phase.status === 'broken' ? 'phase-broken' : ''}">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <strong><i class="bi bi-people me-2"></i>${phase.users} Users</strong> - ${phase.phase.replace('_', ' ').toUpperCase()}
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <span style="color: ${phase.status === 'stable' ? '#4CAF50' : phase.status === 'broken' ? '#F44336' : '#FF9800'}; font-weight: 600;">
+                                            ${phase.status === 'stable' ? '✅' : phase.status === 'broken' ? '💥' : '⚠️'} ${phase.status.toUpperCase()}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div style="margin-top: 8px; font-size: 0.9em; opacity: 0.9;">
+                                    <i class="bi bi-exclamation-circle me-2"></i>Error Rate: ${phase.error_rate} | <i class="bi bi-clock me-2"></i>Response Time: ${phase.avg_response_time}
+                                </div>
+                                <div style="margin-top: 5px; font-size: 0.85em; opacity: 0.8; color: var(--text-secondary);">
+                                    <i class="bi bi-info-circle me-2"></i>${phase.analysis}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div class="recommendations-section">
+                    <h3><i class="bi bi-tools me-2"></i>AI-Powered Scaling Recommendations</h3>
+                    ${result.scaling_recommendations.map(rec => `
+                        <div class="recommendation-item">
+                            <i class="bi bi-lightbulb me-2" style="color: var(--neon-purple);"></i>${rec}
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <div class="capacity-card">
+                    <h3><i class="bi bi-shield-exclamation me-2"></i>System Limitations Identified</h3>
+                    ${result.system_limitations.map(limitation => `
+                        <div style="margin: 10px 0; padding: 15px; background: rgba(244,67,54,0.1); border-radius: 12px; border-left: 4px solid #F44336;">
+                            <i class="bi bi-exclamation-triangle me-2" style="color: #F44336;"></i>${limitation}
+                        </div>
+                    `).join('')}
+                </div>
+
+            `;
+        }
+        
+        function showError(title, message) {
+            document.getElementById('results').innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <h3 style="color: #F44336; font-size: 1.8em; margin-bottom: 20px;">
+                        <i class="bi bi-exclamation-triangle me-2"></i>${title}
+                    </h3>
+                    <p style="color: var(--text-secondary); font-size: 1.2em; margin-bottom: 25px;">
+                        <i class="bi bi-info-circle me-2"></i>${message}
+                    </p>
+                    <button class="btn-load-test" onclick="location.reload()">
+                        <i class="bi bi-arrow-clockwise me-2"></i>Reload Page
+                    </button>
+                </div>
+            `;
+        }
+
+        // Auto-update preview when inputs change
+        function autoUpdatePreview() {
+            const baseline = parseInt(document.getElementById('baselineUsers').value) || 5;
+            const maxUsers = parseInt(document.getElementById('maxUsers').value) || 1000;
+            
+            if (baseline < maxUsers) {
+                previewEscalation();
+            }
+        }
+
+        // Enhanced animations and interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-preview escalation on page load
+            setTimeout(() => {
+                previewEscalation();
+            }, 500);
+
+            // Auto-update preview when inputs change
+            document.getElementById('baselineUsers').addEventListener('input', () => {
+                setTimeout(autoUpdatePreview, 300);
+            });
+            document.getElementById('maxUsers').addEventListener('input', () => {
+                setTimeout(autoUpdatePreview, 300);
+            });
+
+            // Parallax effect for floating orbs
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const orbs = document.querySelectorAll('.floating-orb');
+                
+                orbs.forEach((orb, index) => {
+                    const speed = 0.3 + (index * 0.1);
+                    const yPos = scrolled * speed;
+                    orb.style.transform = `translateY(${yPos}px)`;
+                });
+            });
+
+            // Enhanced input focus effects
+            document.querySelectorAll('input').forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.style.transform = 'scale(1.02)';
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+
+            // Button loading animation
+            const loadTestBtn = document.querySelector('.btn-load-test');
+            if (loadTestBtn) {
+                loadTestBtn.addEventListener('click', function() {
+                    const originalContent = this.innerHTML;
+                    this.innerHTML = '<i class="bi bi-arrow-repeat me-2" style="animation: spin 1s linear infinite;"></i>Initializing Smart Escalation...';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        if (this.innerHTML.includes('Initializing')) {
+                            this.innerHTML = originalContent;
+                            this.disabled = false;
+                        }
+                    }, 3000);
+                });
+            }
+
+            // Card hover effects
+            document.querySelectorAll('.info-card, .capacity-card, .escalation-example').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.02)';
+                    this.style.boxShadow = '0 15px 40px rgba(0, 255, 255, 0.2)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                    this.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.2)';
+                });
+            });
+
+            // Smooth reveal animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.main-panel, .escalation-fixed, .smart-escalation-demo').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.8s ease';
+                observer.observe(el);
+            });
+        });
+
+        // Add spin animation for loading states
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
